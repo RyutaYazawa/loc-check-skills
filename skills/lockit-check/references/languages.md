@@ -35,6 +35,19 @@ When targeting multiple languages (e.g., `ja -> en, de, zh-Hans`), take the **un
 - **Hidden speaker, listener, and politeness (High for `register-heavy` targets):** English "You" and "Got it." hide age, gender, and formality. Without `speaker`, `listener`, and `scene`, Japanese/Korean/EFIGS translators must guess verb endings, pronouns, and T/V politeness.
 - **Pronunciation / reading of proper nouns (Info for `ja`):** A glossary column with the decided reading of names reduces katakana variation, especially for fantasy names whose spelling omits short vowels.
 
+### `source: zh` (Chinese source -> `ja`, `ko`, and overseas)
+
+Chinese marks politeness mostly with a few words rather than grammar, marks aspect rather than tense, and drops subjects freely in dialogue. Lockits written in Chinese first tend to leave these gaps:
+
+- **Omitted subjects and generic pronouns (High):** Dialogue often drops the subject or object ("吃了吗", "走了", "交给我"). `他` is also used when gender is unknown, and `他们` for mixed groups. `speaker`, `listener`, and `scene` / `notes` are needed so the translator does not guess who did what, or the gender of a character referred to only by pronoun.
+- **Register is lexical, not grammatical (High for `register-heavy` targets):** Apart from `您`, a few set phrases, and titles, a polite line and a casual line use the same grammar, and `你` says nothing about the relationship. Japanese and Korean translators must choose a speech level (敬語 / 반말, 존댓말) for every speaker -> listener pair. The character voice sheet needs **how each main character addresses each other main character**, not only their personality.
+- **Address terms and titles (Medium):** Kinship, sect, and rank terms (`师兄`, `师父`, `前辈`, `道友`, `大人`, `殿下`) carry relationship and register. The glossary should record the decided rendering per target language (e.g., `ja` 兄弟子 / 師匠, `ko` 사형 / 사부, or a romanized form) so it stays consistent across translators.
+- **Names: reading vs. transliteration (Medium):** Chinese names can be rendered into `ja` as on'yomi kanji (with simplified characters converted, e.g., `剑` -> `剣`, `龙` -> `竜`/`龍`) or as pinyin-based katakana, and into `ko` as Sino-Korean readings (`장삼`) or pinyin-based Hangul. Both are common in games. The glossary should state the decided convention and the decided form of each proper noun per target language.
+- **Aspect, not tense (Medium):** `了`, `过`, and `在` mark aspect, and many lines carry no time marker at all. Flashbacks, prophecies, quest logs, and item lore need a `scene` or `notes` entry stating when the events take place, so tense can be chosen for `ja` and `plural-gender` targets.
+- **Idioms, wordplay, and slang (Medium / Info):** Four-character idioms (成语), two-part allegorical sayings (歇后语), homophone puns (谐音梗), and internet slang should be flagged in `notes` with the intended meaning and whether to keep the flavor or localize for meaning.
+- **Character-count limits (Medium):** Chinese is among the densest scripts, so a limit measured in Chinese characters is usually too tight for `ja`, `ko`, and `text-expansion` targets. State the unit (characters vs. pixel width vs. lines) and the actual box constraint.
+- **Simplified and Traditional (Info):** If the source is `zh-Hans` and `zh-Hant` is also a target, character conversion (e.g., OpenCC) is not a full localization: vocabulary differs by region (`软件` / `軟體`, `视频` / `影片`). Treat `zh-Hant` as its own target in the lockit.
+
 ### Other source languages
 
 Apply the core checks in `references/checks.md`, and flag any source-specific ambiguities (dropped pronouns, idioms, untranslatable wordplay) that need a `notes` column or glossary entry.

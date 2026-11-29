@@ -44,6 +44,23 @@ Japanese has no grammatical plural, no articles, and no grammatical gender, and 
 - **Space-dependent wrapping (Medium):** Default word wrap assumes spaces between words, which breaks `no-space-cjk` targets.
 - **Hardcoded English UI strings (High):** Use the UI setter patterns in `references/checks.md` (check 4).
 
+### `source: zh` (Chinese source -> `ja`, `ko`, and overseas)
+
+Chinese has no grammatical plural, no articles, no grammatical gender, and no case particles, and uses fixed-width characters with no word spaces. Codebases written in Chinese first tend to have these blind spots:
+
+- **Counters and units built in code (Blocker):** Patterns like `count + "个" + item`, `"获得" + name + "x" + count`, or `(n / 10000) + "万"` hardcode a Chinese counter or number unit. Counters differ by language and noun, `ja` writes `億` where Chinese writes `亿`, `ko` uses `만` / `억`, and `en` uses K / M / B. Keep the whole sentence in the string table and format large numbers through a locale-aware formatter.
+- **Name-first templates with no particle handling (Blocker for `ko`):** Chinese attaches nothing to a name, so templates like `{name}加入了队伍` are common. In Korean the same sentence needs `이/가` chosen by the final consonant of `{name}`. See `counters-particles` below.
+- **Hardcoded Chinese strings (High):** Grep for Han characters in string literals (ignoring comments and logs). In a Chinese-source project this has much higher precision than English regexes:
+  ```
+  rg -n '"[^"]*\p{Han}[^"]*"' -g '*.{cs,cpp,h,gd,ts,tsx,js,jsx,py,lua}' . | rg -v 'Debug\.Log|UE_LOG|console\.|print\('
+  ```
+- **Full-width punctuation and formats in code (Medium):** Labels joined with `"："`, code that splits or detects sentence ends on `，` / `。`, and hardcoded `年` / `月` / `日` date formats all assume Chinese conventions (`ko` writes `2026년 11월 28일`; `en` and EFIGS use `: ` and locale date formats).
+  ```
+  rg -n '"[：，。]"|"[年月日]"|\}[年月日]' -g '*.{cs,cpp,h,gd,ts,tsx,js,jsx,py,lua}' .
+  ```
+- **Chinese default font (Medium / High):** The default or first-fallback font is usually a Simplified Chinese font, often subset to GB2312 or a commercial font to save size. Subsets and many commercial Chinese fonts lack kana and Hangul, and a full SC font shows Chinese glyph shapes to Japanese players. Check font coverage and fallback order for every CJK target (see `no-space-cjk`).
+- **Character-level wrapping and truncation (Medium):** Chinese-first projects often enable per-character wrapping and truncate by character count (`Substring(0, n) + "…"`). This splits Korean words (eojeol) and Latin words mid-word, and character-count limits set for Chinese are usually too tight for other languages.
+
 ### Other source languages
 
 Apply the core checks in `references/checks.md`, check for hardcoded literals in the source script, and note any source-language assumptions (fixed word order, manual line breaks, missing plural/gender plumbing).

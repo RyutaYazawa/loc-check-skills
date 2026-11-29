@@ -1,6 +1,6 @@
 # Localization readiness checks for game projects
 
-Two read-only skills for coding agents that check what a team should fix or add **before** text goes to a translator or to an AI translation pipeline. They work for any source and target language direction — including **EN -> JA** and **JA -> EN / EFIGS / CJK / RTL** — by combining source-language notes with target-language traits.
+Two read-only skills for coding agents that check what a team should fix or add **before** text goes to a translator or to an AI translation pipeline. They work for any source and target language direction — including **EN -> JA**, **JA -> EN / EFIGS / CJK / RTL**, and **ZH -> JA / KO / EN** — by combining source-language notes with target-language traits.
 
 | Skill | Looks at | Owned by | Typical findings |
 |---|---|---|---|
